@@ -154,7 +154,7 @@ Native engine (OpenRad): what the official Radmin window did, now in the app.
   pkexec). The OpenRad identity in `~/.local/state/openrad` is kept.
 * Packages: qemu, zstd, socat, NetworkManager and tigervnc are now optional
   (VM engine only); curl, iproute2 and polkit are required.
-* The GitHub repository is now `gabrielmf1998/Radmin-Linux` (the old
+* The GitHub repository is now `Kxinha/RadminLinux` (the old
   `Radmin-Linux-KDE` URLs redirect).
 
 ## 0.5.3 (2026-11-24)

@@ -39,7 +39,7 @@ Architecture: all
 Depends: python3, python3-venv, python3-pip, curl, iproute2, pkexec | policykit-1
 Suggests: qemu-system-x86, qemu-utils, zstd, network-manager, socat, tigervnc-viewer
 Maintainer: gabrielmf1998 <110578985+gabrielmf1998@users.noreply.github.com>
-Homepage: https://github.com/gabrielmf1998/Radmin-Linux
+Homepage: https://github.com/Kxinha/RadminLinux
 Description: Radmin VPN on Linux (native OpenRad engine or a headless VM)
  Radmin VPN (Linux) drives the real Radmin VPN running inside a tiny headless
  Windows VM (1 GB RAM / 1 CPU), from a native Qt front-end. The user never
