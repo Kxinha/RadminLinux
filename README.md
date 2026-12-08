@@ -42,7 +42,7 @@ Uninstalling removes it.
 
 One command, as your normal user (it asks for your password once):
 
-    curl -fsSL https://raw.githubusercontent.com/gabrielmf1998/Radmin-Linux/main/bootstrap.sh | bash
+    curl -fsSL https://raw.githubusercontent.com/Kxinha/RadminLinux/main/bootstrap.sh | bash
 
 Then open **Radmin VPN** from the app menu (or run `radmin-linux`), click the
 power button and use **Network > Join Network** (name and password, like in
@@ -63,7 +63,7 @@ Options go on the bash side of the pipe, e.g. `curl ... | RADMIN_MIRROR=gitlab b
 | option | what it does |
 |---|---|
 | `RADMIN_ENGINE=vm` | the real Radmin in a Windows VM instead of OpenRad (`openrad` switches back) |
-| `RADMIN_MIRROR=gitlab` | download from the [GitLab mirror](https://gitlab.com/gabriel17166/radmin-linux) |
+| `RADMIN_MIRROR=gitlab` | download from the [GitLab mirror](https://gitlab.com/kxinha/radmin-linux) |
 | `RADMIN_VERSION=0.6.0` | a specific release instead of the latest |
 | `RADMIN_NEW_IMAGE=1` | VM engine: download a fresh VM image even if one is installed |
 | `RADMIN_VM_IMAGE=/path/file.qcow2.zst` | VM engine: use an image you already have |

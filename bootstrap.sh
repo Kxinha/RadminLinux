@@ -2,7 +2,7 @@
 # ============================================================
 #  bootstrap.sh - one command install / upgrade:
 #
-#    curl -fsSL https://raw.githubusercontent.com/gabrielmf1998/Radmin-Linux/main/bootstrap.sh | bash
+#    curl -fsSL https://raw.githubusercontent.com/Kxinha/RadminLinux/main/bootstrap.sh | bash
 #
 #  Downloads the latest release and runs install.sh. The default engine is
 #  native (OpenRad, no VM, no image download). With RADMIN_ENGINE=vm, or when a
@@ -25,8 +25,8 @@
 set -euo pipefail
 
 main() {
-  local GH_REPO="gabrielmf1998/Radmin-Linux"
-  local GL_REPO="https://gitlab.com/gabriel17166/radmin-linux"
+  local GH_REPO="Kxinha/RadminLinux"
+  local GL_REPO="https://gitlab.com/kxinha/radmin-linux"
   local DEST="${RADMIN_HOME:-$HOME/.local/share/radmin-linux}"
   local DL="$DEST/.download"
   local IMG_NAME="radmin-linux-base.qcow2.zst"
@@ -44,7 +44,7 @@ main() {
   if [[ -z "$ver" ]]; then
     case "$mirror" in
       github) ver="$(curl -fsSIL -o /dev/null -w '%{url_effective}' "https://github.com/$GH_REPO/releases/latest" | sed -n 's|.*/tag/v\{0,1\}||p')" ;;
-      gitlab) ver="$(curl -fsSL "https://gitlab.com/api/v4/projects/gabriel17166%2Fradmin-linux/releases/permalink/latest" | sed -n 's/.*"tag_name":"v\{0,1\}\([^"]*\)".*/\1/p')" ;;
+      gitlab) ver="$(curl -fsSL "https://gitlab.com/api/v4/projects/kxinha%2Fradmin-linux/releases/permalink/latest" | sed -n 's/.*"tag_name":"v\{0,1\}\([^"]*\)".*/\1/p')" ;;
       *) die "RADMIN_MIRROR must be github or gitlab" ;;
     esac
     [[ -n "$ver" ]] || die "could not find the latest release (no internet? try RADMIN_MIRROR=gitlab)"

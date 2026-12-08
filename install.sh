@@ -38,8 +38,8 @@ OR_BIN="$OR_DIR/openrad"
 OR_RULE="/etc/polkit-1/rules.d/49-radmin-linux-openrad-$USER.rules"   # one rule per user
 OR_COPY="$OR_DIR/polkit-$USER.rules"                         # readable copy of OR_RULE
 # OpenRad build shipped as an asset of a Radmin-Linux release (3rd field of OPENRAD_VERSION)
-OR_GH="https://github.com/gabrielmf1998/Radmin-Linux/releases/download"
-OR_GL="https://gitlab.com/gabriel17166/radmin-linux/-/releases"
+OR_GH="https://github.com/Kxinha/RadminLinux/releases/download"
+OR_GL="https://gitlab.com/kxinha/radmin-linux/-/releases"
 
 mkdir -p "$HOME_DIR"
 LOG="$HOME_DIR/install.log"

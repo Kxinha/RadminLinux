@@ -4,7 +4,7 @@ pkgver=0.9.2
 pkgrel=1
 pkgdesc="Radmin VPN on Linux: native OpenRad engine, or the real Radmin in a headless VM"
 arch=('any')
-url="https://github.com/gabrielmf1998/Radmin-Linux"
+url="https://github.com/Kxinha/RadminLinux"
 license=('MIT')
 depends=('python>=3.11' 'curl' 'iproute2' 'polkit')
 optdepends=('qemu-base: VM engine (RADMIN_ENGINE=vm)' 'zstd: VM engine' 'networkmanager: VM engine' 'socat: VM engine' 'tigervnc: VM engine, open the Radmin window')
