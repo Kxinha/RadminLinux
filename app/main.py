@@ -2134,11 +2134,8 @@ class MainWindow(QMainWindow):
                              "package is missing.")
         m.setDetailedText(updater.short_notes(res.get("notes", "")))
         if updater.managed_by_package():
-            m.setInformativeText("This copy was installed from a package: update it with "
-                                 "your package manager (or the release page).")
-            m.addButton("OK", QMessageBox.AcceptRole)
-            m.exec()
-            return
+            m.setInformativeText("The new package is downloaded, checked and installed. "
+                                 "Your password is asked once.")
         b_now = m.addButton("Update now", QMessageBox.AcceptRole)
         m.addButton("Later", QMessageBox.RejectRole)
         m.exec()
@@ -2149,7 +2146,7 @@ class MainWindow(QMainWindow):
         if self._busy:
             return
         self._busy = True
-        self._flash(f"● updating the app to {res['latest']}… (log: install.log)", 3600)
+        self._flash(f"● updating the app to {res['latest']}…" + ("" if updater.managed_by_package() else " (log: install.log)"), 3600)
         self._sync_actions(self._last_service == "Running")
         w = ActionWorker(lambda: updater.install(res["tag"], res["mirror"]))
         w.done.connect(lambda ok, log: self._app_update_done(ok, log, res))
@@ -2162,8 +2159,13 @@ class MainWindow(QMainWindow):
         if not ok:
             m = QMessageBox(self); m.setIcon(QMessageBox.Warning)
             m.setWindowTitle("App update"); m.setText("The update failed. Nothing was removed.")
-            m.setDetailedText(log); m.exec()
-            self._flash("● app update failed (Help > Open the install log)", 15)
+            if updater.managed_by_package():
+                m.setInformativeText(log)
+            else:
+                m.setDetailedText(log)
+            m.exec()
+            self._flash("● app update failed" if updater.managed_by_package()
+                        else "● app update failed (Help > Open the install log)", 15)
             return
         r = QMessageBox.question(self, "App update",
             f"Updated to {res['latest']}. Restart the app now?\n(The VM keeps running.)")

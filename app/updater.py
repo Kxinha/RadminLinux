@@ -6,11 +6,14 @@ RADMIN_MIRROR=gitlab or GitHub does not answer). The update runs the
 bootstrap.sh of that exact tag, the same script as the curl one-liner: it
 downloads only the code (the installed VM image is kept), runs install.sh and
 logs to install.log. The in-VM agent upgrades itself on the next refresh.
+A copy installed from a package gets the package of the new release instead,
+checked against its SHA256SUMS and installed through pkexec.
 """
 from __future__ import annotations
-import json, os, re, subprocess, urllib.request
+import json, os, re, shutil, subprocess, urllib.request
 
 import config
+import selfupdate
 
 GITHUB = "Kxinha/RadminLinux"
 GITLAB = "kxinha/radmin-linux"
@@ -54,8 +57,8 @@ def check(timeout: float = 10) -> dict:
 
 
 def managed_by_package() -> bool:
-    """Installed from a distro package (/usr/share/...): the package manager
-    updates it, not the in-app updater."""
+    """Installed from a distro package (/usr/share/...): the update is the
+    package of the new release, see install_package()."""
     return str(config.CODE_ROOT).startswith(("/usr/", "/opt/"))
 
 
@@ -78,6 +81,8 @@ def short_notes(notes: str, limit: int = 900) -> str:
 def install(tag: str, mirror: str, timeout: int = 3600) -> tuple[bool, str]:
     """Download the bootstrap of `tag` and run it (code only, image kept).
     Blocking; run it in a worker thread. Output goes to install.log too."""
+    if managed_by_package():
+        return install_package(tag, mirror)
     import backend
     home = config.HOME
     os.makedirs(home, exist_ok=True)
@@ -103,10 +108,46 @@ def install(tag: str, mirror: str, timeout: int = 3600) -> tuple[bool, str]:
     return rc == 0, tail
 
 
+PACKAGE_SUFFIX = {"arch": ".pkg.tar.zst", "deb": "_all.deb", "rpm": ".noarch.rpm"}
+
+
+def release_base(tag: str, mirror: str) -> str:
+    if mirror == "gitlab":
+        return f"https://gitlab.com/{GITLAB}/-/releases/{tag}/downloads"
+    return f"https://github.com/{GITHUB}/releases/download/{tag}"
+
+
+def install_package(tag: str, mirror: str) -> tuple[bool, str]:
+    """Download the distro package of `tag`, check its SHA256 and install it
+    with the package manager (pkexec asks for the password)."""
+    mirrors = [mirror] + [m for m in ("github", "gitlab") if m != mirror]
+    work = ""
+    try:
+        kind = selfupdate.install_kind(str(config.CODE_ROOT / "radmin-linux.sh"), "radmin-linux")
+        if kind not in PACKAGE_SUFFIX:
+            raise selfupdate.UpdateError("No package manager knows this copy of Radmin-Linux, "
+                                         "so it cannot be updated from here.")
+        base, files = selfupdate.release_files([release_base(tag, m) for m in mirrors], UA)
+        name = next((f for f in files if f.startswith("radmin-linux")
+                     and f.endswith(PACKAGE_SUFFIX[kind])), "")
+        if not name:
+            raise selfupdate.UpdateError("This release has no package for your system.")
+        work = selfupdate.workdir()
+        path = os.path.join(work, name)
+        selfupdate.download(f"{base}/{name}", path, files[name], UA)
+        selfupdate.install_package(kind, path)
+    except selfupdate.UpdateError as e:
+        return False, str(e)
+    finally:
+        if work:
+            shutil.rmtree(work, ignore_errors=True)
+    return True, f"installed {name}"
+
+
 def relaunch() -> None:
     """Start the (updated) app again a moment after this one quits."""
     launcher = os.path.join(config.HOME, "radmin-linux.sh")
-    if not os.path.exists(launcher):
+    if managed_by_package() or not os.path.exists(launcher):
         launcher = str(config.CODE_ROOT / "radmin-linux.sh")
     subprocess.Popen(["sh", "-c", 'sleep 2; exec "$0"', launcher],
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,

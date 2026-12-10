@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.3 (2026-12-10)
+
+### Fix
+* **Update now** works on copies installed from a package. It downloads the
+  pacman, deb or rpm package, checks its SHA256 and installs it, asking for the
+  password once, then offers to restart the app. Before, it only said to use
+  the package manager.
+* Each release now carries the deb, the rpm and `SHA256SUMS`.
+
 ## 0.9.2 (2026-11-25)
 
 ### Fix
