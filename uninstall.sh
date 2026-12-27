@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Removes Radmin-Linux for this user: stops the VM or OpenRad, deletes the app,
 # the VM image, the venv, the config, the menu entry and the radmin-bridge link,
 # and (one pkexec) the OpenRad binary and its polkit rule.

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Downloads, checks and installs a new release of this app.
 
 Only runs after the user presses Update. What it does depends on how this copy

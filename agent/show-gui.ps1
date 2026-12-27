@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  show-gui.ps1 - puts the real Radmin VPN window on the VM screen, restored
 #  and in front, so the VNC window opens straight on it (join/create network).

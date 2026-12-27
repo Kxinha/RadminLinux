@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  boot.ps1 - everything the VM does at power-on, in order (task RadminAgent-Boot).
 #   1. identity.ps1 -Check   new copy of the image -> brand new Radmin node

@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 discover.py - discovers the COMPLETE peer list of the network (online + offline),
 the same one the Radmin GUI shows. It minidumps the GUI process in the VM,

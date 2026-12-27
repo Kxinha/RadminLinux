@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Runs the headless Windows VM (production). Parameterized by env.sh / config.env.
 #
 # Tuned for a smooth Radmin on a 1 GB / 1 vCPU guest:

@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 Radmin VPN (Linux) - a native window for the real Radmin VPN that runs headless in a
 small Windows VM. Talks to the agent API inside the VM (instant), WMI only as fallback.

@@ -3,7 +3,7 @@ Version:        0.9.3
 Release:        1%{?dist}
 Summary:        Radmin VPN on Linux (native OpenRad engine or a headless VM)
 
-License:        MIT
+License:        GPL-3.0-or-later
 URL:            https://github.com/Kxinha/RadminLinux
 BuildArch:      noarch
 

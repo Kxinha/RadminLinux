@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # env.sh - central configuration for Radmin-Linux (shell side).
 # Priority: environment variables > ~/.config/radmin-linux/config.env > defaults.
 # `source env.sh` at the start of each script.

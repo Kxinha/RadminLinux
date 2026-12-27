@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Opens Radmin VPN (Linux), repairing the link first. The VM starts from the UI.
 SELF="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
 source "$SELF/env.sh"

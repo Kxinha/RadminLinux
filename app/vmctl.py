@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 vmctl.py - controls the whole VM from the Linux side (not Radmin, the machine).
 For the user, "turn Radmin Linux on/off" = turn the VM on/off.

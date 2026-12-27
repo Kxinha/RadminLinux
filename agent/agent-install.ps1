@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  agent-install.ps1 - registers the Radmin-Linux agent tasks in the VM.
 #   RadminAgent-Boot     at power-on (SYSTEM): boot.ps1

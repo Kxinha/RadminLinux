@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 roster.py - persistent peer list seen over time.
 The shim only sees ACTIVE peers (ARP). The roster accumulates whoever showed up,

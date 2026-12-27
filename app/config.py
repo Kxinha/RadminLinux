@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 config.py - central configuration for Radmin-Linux (Python side).
 Priority: environment variables > ~/.config/radmin-linux/config.env > defaults.

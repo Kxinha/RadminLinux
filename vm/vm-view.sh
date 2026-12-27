@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Opens the VM screen (the real Radmin window) in a VNC viewer.
 # Shared: several viewers can be open; no remote resize (Windows 7 has no
 # dynamic resolution, resizing made the picture jump); raw encoding is the

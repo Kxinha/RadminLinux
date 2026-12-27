@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  health.ps1 - diagnostics + auto-repair on the Windows side.
 #  Checks each component and (if -Heal) fixes it. Returns JSON.

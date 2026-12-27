@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # Builds the radmin-linux .deb (code only; the VM image is shipped separately,
 # from the GitHub Release). Mirrors the .rpm layout. Needs: dpkg-deb.
 set -euo pipefail

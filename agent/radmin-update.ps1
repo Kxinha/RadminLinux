@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  radmin-update.ps1 - finds the latest Radmin VPN version
 #  straight from the official page, compares it with the installed one and installs.

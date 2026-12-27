@@ -245,3 +245,11 @@ image (`bootstrap.sh` fetches it from the release named there).
 Not affiliated with Famatech. Radmin VPN is their product; the VM engine
 downloads it from their site. OpenRad is MIT licensed by its authors; its
 license is installed next to the binary.
+
+## License
+
+[GPL-3.0-or-later](LICENSE). Copyright (C) 2026 Kxinha.
+
+You can use, change and share this project. If you share it, changed or not, the source code has to stay open under the same license, and the credit to Kxinha with the link to this repository has to stay. That credit is an additional term under section 7(b) of the GPL, written at the end of [LICENSE](LICENSE).
+
+OpenRad and Radmin VPN are other programs and keep their own licenses.

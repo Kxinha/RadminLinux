@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """
 radui.py - the Radmin VPN look: colors measured on the real Radmin VPN 2.0
 window (Windows, dark theme), its frameless title bar, the round power button,

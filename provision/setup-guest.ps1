@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Kxinha. This credit must be kept, see the end of LICENSE.
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
 # ============================================================
 #  setup-guest.ps1 - guest provisioning, ONE phase.
 #  Run as SYSTEM at the END of setup (via SetupComplete.cmd).
